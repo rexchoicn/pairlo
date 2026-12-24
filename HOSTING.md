@@ -1,8 +1,16 @@
 # Pairlo hosting
 
-Last updated: 2026-11-09 (Asia/Singapore). This date includes the documentation-hub reference; the deployment/hosted verification below remains the earlier Batch 7 checkpoint.
+Last updated: 2026-12-23 (Asia/Hong_Kong).
 
-## Current deployment
+## Public design demo
+
+The `pairlo-design-review` Vercel project opens Roles, Candidates, Clients and Job Search without sign-in. Choose **New search** in Job Search to run a live LinkedIn search through Apify. The preview keeps searches and edits in the browser until a full reload. [Open Job Search](https://pairlo-design-review.vercel.app/preview/job-search).
+
+Run `npm run build:demo` to generate `.local/demo-dist`. The release publishes `index.html`, `robots.txt`, `assets/`, `candidate-icons/` and `workspace/` under `public/`. Bundle `server/preview-job-search.ts` for Node as `api/preview-job-search.mjs` and use `vercel.demo.json` as `vercel.json`. The 23 December release is production deployment `PRIVATE_DEPLOYMENT_ID`.
+
+Set `APIFY_TOKEN` and `PAIRLO_UAT_RUN_SECRET` as production-only Vercel secrets. Search starts use a same-origin POST. A separate GET uses a signed receipt to check the run across function invocations. Hosted runs use the Actor's default timeout and the results available from LinkedIn, with no Pairlo cap on listings or cost. Three- and five-day searches apply the posting window in the LinkedIn URL. Large responses stream the results with their descriptions. The results show the Apify cost and refresh the usage separately while posting charges settle. On each function instance a visitor can start five searches per five-minute window. See [verification](TESTING.md) and the [Actor input documentation](https://apify.com/curious_coder/linkedin-jobs-scraper/input-schema).
+
+## Private workspace deployment
 
 | Item | Verified state |
 | --- | --- |

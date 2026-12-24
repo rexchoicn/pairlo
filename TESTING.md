@@ -1,6 +1,224 @@
 # Verification
 
-Last updated: 2026-11-07 (Asia/Singapore). Batches 1–6 passed automated checks and local desktop walkthroughs against hosted Supabase. Batch 7 adds a READY Vercel release and a passed signed-in hosted checkpoint. Actual partner/final-domain, native Excel and separate physical-device/browser-matrix verification remain pending. Fresh hosted write coverage is the approved task; earlier local/live SQL write evidence remains distinct. The appearance demo and annotation investigation below do not change prior business-flow results.
+## Job Collector v0.1 · 24 December 2026
+
+- The isolated local collector passed TypeScript, formatting and 15 automated tests. Pairlo typechecking and all 259 app tests passed. Live Job Search server, API and query files retained their original checksums. No app release or integration occurred.
+- At 07:30 UTC the three-day Hong Kong Product Specialist title run read 626,257 rows in 16.841 seconds from a cold cache. 33,761 complete rows passed date checks globally. Deduplication of the broader pool removed 1,107, leaving 32,654 across 3,805 employer labels. The Hong Kong control yielded 122 jobs, 21 containing Product in the title and zero containing Product Specialist. One matching title was old and another lacked a date.
+- At 07:36 UTC the separate full-text keyword run took 11.933 seconds with metadata already cached and another 224 MB downloaded. It found one Implementation Specialist. The prior LinkedIn keyword run returned 237 for US$0.47405 in 169.501 seconds. The local runs used US$0 in paid APIs and inference. Electricity, storage and network costs were unmeasured. Dates, search semantics and source coverage differ. A recall comparison is unavailable.
+- A targeted audit of 105 index rows across three hiring platforms matched the public employer feeds on title and timestamp. All 90 Hong Kong samples agreed on location. This checks field agreement only. One board supplied 56 of the 122 Hong Kong listings. The collector cannot yet replace the live search for this query.
+- Browser checks reproduced the empty title result, broadening to Hong Kong jobs and the optional keyword result. Live HTML descriptions were parsed. Standalone HTML and JSON-LD imports used fixtures. The local report retains source and measurement details. No raw listings were published.
+
+## Full LinkedIn result retrieval on Vercel · 23 December 2026
+
+- TypeScript, all 259 tests, both builds and formatting passed. The hosted tests cover a 137-listing streamed response, separate cost refresh while Apify accounts for results, longer Actor runs and paid results from an interrupted run.
+- All 59 audited source files matched the public deployment. The New search form describes Apify usage and the completed results show the reported USD charge.
+- Ran Product Specialist for Hong Kong over the past three days from the live browser. The Actor retrieved 237 listings in about 2 minutes and 50 seconds. Pairlo displayed all 237 with original LinkedIn links and a final Apify cost of US$0.47405. The saved Actor input omitted the result limit and Apify confirmed Pairlo supplied neither a run budget nor a timeout override.
+
+## 100-listing LinkedIn UAT run on Vercel · 23 December 2026
+
+- TypeScript, all 258 tests, the private and demo builds, and formatting passed. The hosted test verifies the 100-listing Actor and dataset limits, the US$0.21 charge ceiling, and streaming of a response over 4.5 MB with full descriptions.
+- All 59 audited source files matched the live Vercel release. The production New search form shows up to 100 LinkedIn listings per run.
+- Ran Product Specialist for Hong Kong over the past three days through the public site API. Apify retrieved 100 listings in 104 seconds and Pairlo returned all 100 with unique LinkedIn links. Posting dates ranged from 20 to 23 December. The finalized Apify amount was US$0.20005 for 100 listing events and one Actor start.
+
+## LinkedIn posting-window filter · 23 December 2026
+
+- Inspected the earlier Product Specialist run. Apify returned five listings for the past week. Four were older than the selected three-day window.
+- TypeScript, all 258 tests, both builds and formatting passed. The actor-request tests verified the three- and five-day source filters, one search URL, a five-listing limit and a US$0.02 maximum Actor charge.
+- The live release reused 58 files and updated only the server function. The browser test for Product Specialist in Hong Kong over the past three days returned five LinkedIn postings dated 20 to 23 December.
+
+## Direct live search on the public demo · 23 December 2026
+
+- TypeScript, all 257 tests, both production builds and formatting passed. Tests cover same-origin starts, signed result receipts, the five-listing cap and the per-instance start limit.
+- The 59 audited files matched the Vercel production release. In the public browser, opened New search and ran Product Specialist for Hong Kong over the past three days without an access code. The search finished with one match, Fidelity International’s FMR Product Specialist, and displayed the original LinkedIn link.
+
+## Live LinkedIn search on Vercel · 23 December 2026
+
+- TypeScript, all 256 tests, the private and demo builds, and formatting passed. Hosted API tests cover anonymous access, cross-site requests, receipts tied to the original query, and a five-listing cap on Actor input and output.
+- All 59 audited source package files matched the production deployment. Anonymous HTTPS checks loaded the four pages and confirmed the guarded function refused to start a search. The workbook endpoint and environment file returned 404. Browser verification showed the public sample view and the live access-code dialog.
+- Ran Product Specialist for Hong Kong over the past three days through the authorized production API. Apify fetched five jobs in eight seconds and reported US$0.01005 in usage against a US$0.02 Actor charge ceiling. Pairlo displayed one result within the date window, Fidelity International’s FMR Product Specialist in Hong Kong, with the original LinkedIn link.
+
+## Public design demo refresh · 23 December 2026
+
+- TypeScript, all 254 tests, the static demo build and Prettier passed. Two sample contact names that coincided with workbook records were replaced. The 57-file release was scanned for workbook identities, contact details, private notes, local configuration and credentials. The Vercel file listing matched all audited digests.
+- Anonymous HTTPS checks confirmed all four workspace routes, the exact entry and Job Search assets, and the configured content security and no-index headers. The workbook, environment and job API paths returned 404.
+- Opened Roles, Candidates, Clients and Job Search in the live demo. Verified the five-listing cap in the New search form, then saved and ran a biomedical search for Hong Kong over the past three days. It returned three sample results with a posting preview.
+
+## Saved searches and LinkedIn integration · 23 December 2026
+
+- Verified the five-listing UAT cap with mocked Actor requests and the local browser form. The start request sends a US$0.02 maximum charge, and the dataset request and result processing also limit results to five. TypeScript, all 254 tests, the production build and formatting passed.
+- TypeScript, 254 unit tests, private and demo production builds, and formatter checks passed. Tests cover the provider request and cap, three-day boundaries, canonical link deduplication, and duplicate or uncertain run starts.
+- Browser in a temporary local preview with a simulated Actor verified saving Biomedical for Hong Kong and the past three days, loading progress, the exclusion of an older posting, available job fields, the original LinkedIn button in the preview and full detail, reopening the card, and retaining the source link when adding a Job Chase lead. The regular preview verified a second query, period selection and independent search cards. The temporary server was stopped.
+- Isolated Postgres applied the original Job Search migration and the new LinkedIn migration. The checks verified legacy search defaults, owner isolation, restricted provider writes, one completion per attempt, an empty result snapshot, and retaining outreach while refreshing a posting.
+- Live browser check used a scoped server-side Apify token. Pairlo submitted one biomedical search for Hong Kong and the past three days. The Actor returned 49 listings in 1 minute 11 seconds at approximately US$0.10. Pairlo showed 20 matches after applying the posting window. Open on LinkedIn pointed to the original posting on three checked results. Reopening the search card in the same tab displayed its saved result count. The private migration and hosted sign-in remain pending project access.
+
+## Public design demo · 23 December 2026
+
+- TypeScript, all 249 tests, the normal build, the static demo build and Prettier passed. The published 56-file package contains the compiled assets and public routing configuration. Inspection found no Supabase project URL, credential patterns, workbook snapshot or source maps in that package.
+- Anonymous HTTPS requests returned 200 for the four workspace URLs and the main script. The local workbook endpoint, snapshot and environment file paths returned 404. The responses included the configured no-index and Content Security Policy headers.
+- Opened and used all four pages in the hosted browser. Ran Find candidates, selected a fictional candidate, and verified the return to Roles and success toast. Also checked the candidate pool control, the sample Job Chase lead, and exiting and reopening through My profile. The browser reported zero warnings or errors during the workspace walkthrough.
+
+## Curious Coder LinkedIn test · 23 December 2026
+
+- Ran one `biomedical` query for Hong Kong in Apify Console with the [Curious Coder LinkedIn Jobs Scraper](https://apify.com/curious_coder/linkedin-jobs-scraper). Used the Past week option and a 50-result cap. The run succeeded in 52 seconds and cost US$0.10.
+- All 50 rows had distinct job IDs, Hong Kong locations, job links, descriptions and date-only posting values. Twenty listings reported an age under three days. Seven more showed “3 days ago” and lacked an exact time to confirm the 72-hour cutoff. One result listed salary. The results linked to LinkedIn and provided zero separate apply URLs.
+- The keyword returned relevant medtech, life-science and research jobs alongside some unrelated results. Live evidence covers one LinkedIn query in Apify Console. Pairlo integration, broader LinkedIn coverage and failure testing, a JobsDB test, and source usage review are pending.
+
+## Candidate search previews and direct pipeline return · 22 December 2026
+
+- At 1280 px, searched for Node.js from the sample Data Engineer role. Clicking an experience cell switched the right pane. Keyboard activation from the candidate name also switched the profile. Checking another row kept the current preview and updated the bulk selection count.
+- Opened the activity history and verified the sample CV was available in the inline profile. Expanding to the full profile and returning kept the CV & files tab and checked selection.
+- Added two sample candidates and verified both appeared at Identified in Data Engineer. The browser landed on Roles with that role selected and the success toast visible. Dismissing the toast cleared it. The browser reported zero console errors.
+- TypeScript, all 249 tests, the production build and Prettier passed. Signed-in Supabase verification remains pending.
+
+## Pipeline board and complete record previews · 21 December 2026
+
+- At 1280 px, the full role board showed all seven stages together. Dragged a fictional card to Offer, cancelled, then repeated and saved a note. Placed the same candidate without dates and added the start and check-in dates afterward. The note appeared in role and candidate activity. The client Roles tab showed the placement.
+- Moved a second sample candidate from the keyboard and checked focus on the moved card. Checked all 189 client rows for a company mark. The four existing logos loaded and the other rows had initials marks.
+- Opened Role Brief & terms, Candidate CV & files, and Client Detail from their previews and kept the active tab. The Job Search preview and full posting showed the same details. The browser reported zero console errors.
+- TypeScript, all 249 tests, the production build and Prettier passed. Added checks for optional move information, stale moves, and placement dates and check-ins after reversing a move. Signed-in Supabase verification remains pending.
+
+## Workspace surfaces and flat listing rows · 21 December 2026
+
+- At 1280 px, checked the four-link sidebar on the light gray canvas and the white content panel with a 1 px border. Verified zero gaps, square row edges and one 1 px divider per adjacent pair in Roles, Candidates, Clients, the Clients People directory and Job Search.
+- Checked record selection, full-record links and visible keyboard focus. Find candidates still filled the window. The browser reported zero console errors.
+- TypeScript, all 247 tests, production build and Prettier passed.
+
+## Dated follow-ups and placement preview · 21 December 2026
+
+- At 1280 px, the browser showed the four workspace pages. Edited a sample client's ToB status, fee and guarantee period. The linked lead confirmation showed the edited terms. Scheduled a contact follow-up and checked the same date in client Activities.
+- Added a referral lead and saved a dated follow-up in Job Search. Confirmed the lead as a role and verified the original lead link and follow-up remained available in Job Search.
+- Scheduled an overdue interview-feedback reminder in a sample role. It appeared in the candidate profile. Completing it there also cleared it from the role pipeline.
+- Recorded a sample placement with a start date and check-in date. The pipeline showed Placed and the client Roles tab showed the same dates. Marking the check-in done from the client was reflected on the role. The pipeline table fit the desktop layout and the test tab reported zero browser errors.
+- TypeScript, all 247 tests, the production build and Prettier passed. The new tests cover shared reminders, placement date validation, check-in completion and rescheduling, and manual lead confirmation. The build still reports its existing chunk size advisory.
+
+## Recruiting workbook preview · 21 December 2026
+
+- Prepared a private local snapshot with 1,294 named candidate records after matching repeat names with the same contact key, 21 pools, 177 companies, 143 contacts with an explicit company and 316 leads. The preview reports 67 contact rows that need a company match.
+- The desktop browser showed workbook tags in the candidate directory and full profile. Filtering to Macao showed three candidates in the directory and in the full-window Find candidates flow. The Clients preview suggested a workbook contact and highlighted the contact assigned to a confirmed role.
+- Job Chase showed the workbook leads in Job Search. Checked the outreach note after canceling and after confirming a role. Cancel kept the Roles count unchanged. Confirm created one role and linked both pages. Also opened a lead with no company, created a temporary client, returned to the prefilled form and canceled before creating a role. The test tab reported zero console errors and was closed.
+- Verified that the local endpoint returned its snapshot only on the supported loopback request. Cross-site and direct snapshot requests returned 403. The production output contained no workbook snapshot or sampled workbook contact value. TypeScript, 244 tests, production build and formatting passed.
+
+## Shared client logos · 21 December 2026
+
+- In the 1280 px desktop preview, verified that KPMG, EY, PwC and Deloitte each loaded in Clients and reused the same file in Roles. Checked logo sizing and text alignment in mixed rows. Verified KPMG in the Clients and Roles previews and full records, and KPMG and EY in the candidate preview and full Opportunities tab.
+- Renaming a sample client updated the linked role and candidate opportunities and removed the old logo. The 1,000-row Roles import example still had 970 ready rows after the edit. Adding Fiona to the sample EY pipeline also displayed the EY logo in her new opportunity at Identified.
+- TypeScript, all 243 tests, the production build and formatting passed. The production build still reports the existing chunk size advisory.
+- Artwork sources are [KPMG’s site wordmark](https://kpmg.com/content/experience-fragments/kpmgpublic/xx/en/site/header/master/_jcr_content/root/header_v2/logo.coreimg.svg/1787056531657/logo.svg), the [EY logo](https://commons.wikimedia.org/wiki/File:EY_logo_2019.svg) and [PwC logo](https://commons.wikimedia.org/wiki/File:PwC_2025_Logo.svg) from Wikimedia Commons, and [Deloitte’s print wordmark](https://www.deloitte.com/content/dam/assets-shared/logos/png/a-d/deloitte-print.png). Cropped only the surrounding transparent area in the PwC file for legibility.
+
+## Full-window Find candidates and split directory · 21 December 2026
+
+- In the local browser at 1280 pixels wide, the search used the whole viewport. Checked criteria, results, candidate profile and pipeline confirmation with the workspace navigation hidden. Returning to the role restored it.
+- Opened Fiona’s full profile from search, returned with her selection retained, and added the fictional candidate at Identified. Checked a Candidates directory search and its full-profile link in the split layout. The browser reported no errors.
+- TypeScript, 243 tests, production build and formatting passed.
+
+## Listing and role search refinements · 21 December 2026
+
+- Verified that the local Roles, Candidates and Clients listings open the selected full record from the icon. Also checked contact details, job postings and candidate profiles opened from role search. Returning from the candidate profile preserves the results and checked candidates.
+- Verified that the Roles focus selector still applies through Filters and that Job Search keeps both outreach statuses visible in the list. A sample posting moved to Contacted and retained its outreach note after returning to results.
+- Tested Required with no matching term, Off with the same term, and Preferred with AWS. The three settings excluded misses, ignored the criterion and ranked matching evidence first, respectively. Added a sample candidate to the pipeline at Identified and checked the six labeled stage icons. The test tab used fictional data.
+- Inspected all 12 logo positions, the selected client preview and the single-column search form in the local browser. TypeScript, 243 tests, production build and formatting passed.
+
+### Client logo artwork
+
+Built-in ImageGen produced the fictional client logo sheet used in that earlier preview. The app used a 448 × 336 pixel sprite, with a building icon for other records.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+Use case: logo-brand. Create ONE bitmap sprite sheet for a recruitment CRM's fictional client list. Exactly 4 columns by 3 rows of twelve equal rectangular tiles in reading order, edge to edge, no gutters or borders. Every cell has its own very pale tinted flat backdrop that fills the cell, and one crisp original flat geometric logomark precisely centered in its cell and occupying the middle 55% of the cell. Keep each mark bold and identifiable at 36x36 pixels. No text, letters, numbers, outlines around tiles, commentary, shadow, gradients, texture or mockup. Use positive and negative space. Do not reference real brands. Layout: row 1: Aster Labs (indigo radial petal star on lilac), Northstar Digital (teal angular compass needle on mint), Cedarline Labs (rust layered cedar-tree geometry on pale clay), Harbourline Technologies (navy arch over two cyan harbor waves on pale blue). Row 2: Juniper Product (violet three-leaf sprig on pale orchid), Meridian Systems (deep blue segmented globe and meridian on pale azure), Lantern Digital (amber simplified lantern with cutout flame on warm cream), Luma Cloud (cyan cloud formed from two solid connected lobes with a small glint on pale cyan). Row 3: Atlas Commerce (brick red intersecting cubes on light apricot), Stonebridge Labs (charcoal stacked stone arch on cool grey), Pinnacle Retail (magenta double peak on pink), Greenway Energy (forest-green lightning leaf on pale sage). Straight overhead digital artwork. Keep all centers grid-exact, and cover the canvas with the grid, so each mark can be displayed as a sprite.
+
+</details>
+
+## Roles and Candidates UI feedback · 21 December 2026
+
+- In the local desktop preview, verified that Roles opens with a list and selected role side by side. The Add role dropdown aligns below its trigger and opens both the single-role form and the Excel upload page.
+- Selecting a status left the results as shown until Apply filters. Cancel discarded the draft, and applying Closed updated the list with the expected empty state. Reopened the dialog and restored Active.
+- Checked candidate cards, the selected-candidate preview, the full profile and the candidate preview in role search with names and no initials avatars. TypeScript, the production build, formatting and all 243 tests passed.
+
+## Updated desktop application · 21 December 2026
+
+- Restored the locked source with Node 24.22.2. The original 236 tests passed. The updated build passed TypeScript, 243 tests in 28 files, production bundling and Prettier. Vite reports an advisory on the size of its initial JavaScript chunk.
+- Headless Chrome on macOS at 1440 × 900 exercised role layouts, search, role add/edit, unsaved-edit protection, full-page matching and bulk pipeline selection. Candidate tests covered all three layouts, profile tabs, role linking, activity logging, opening a fictional PDF, uploading another version, and phone-only add/edit. Client tests covered contact lookup, detail, editing, adding a client and adding a contact.
+- Actual 1,000-row XLSX uploads for both directories began with 970 ready, 20 invalid and 10 duplicates. Fixing one row produced 971 imported and 29 skipped in each browser preview. Both downloaded XLSX archives contained 29 original worksheet numbers, values and reasons, plus a Data sheet for re-import.
+- Job Search preview tested filtered sample results, status changes, outreach notes and revisiting the saved search. My profile exits preview to the login screen. Auth unit tests cover email/password form submission, membership approval, denial and logout. Production preview routes are development-only.
+- Isolated PGlite applied the 15 archived migrations and two new migrations. Worksheet tests covered 1,000 rows of each kind, denial above the limit, idempotent retries, changed input, late-row rollback, duplicate identities, client matching and account isolation. Job Search tests covered owner-scoped reads, saves and status updates. An archived role-workbench timing assertion failed on one PGlite run and passed three isolated reruns.
+- The original Supabase Auth health request could not resolve the configured project hostname. The management connector returned permission denied. Live account, hosted migration, hosted persistence and private-file transfer with this UI remain unverified. Native Windows/Excel and external board ingestion remain pending.
+
+## 1,000-row Excel import prototypes — 21 December 2026
+
+In Figma Present mode, verified both [Roles](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=903%3A17674&node-id=932-5859&starting-point-node-id=932%3A5859&scaling=scale-down) and [Candidates](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=903%3A17674&node-id=932-6176&starting-point-node-id=932%3A6176&scaling=scale-down). Each sample starts with 970 ready rows, 20 that need fixes and 10 possible duplicates. Opening Needs fixes then saving an existing-client selection on Roles row 5 or a corrected email on Candidate row 6 raised the ready count to 971. Both flows returned to the listing with 971 imported and 29 skipped after a fix, or 970 imported and 30 skipped when importing the ready rows immediately.
+
+View details showed the skipped workbook preview with original Excel row numbers, values and reasons. The corrected example row was excluded from the skipped preview. Clicking Download skipped rows showed the simulated download acknowledgment. Actual parsing, writes, workbook export and throughput testing at 1,000 rows are implementation work.
+
+Rendered the original [Roles confirmation frame](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=942-31481) with the listing and a visible 970-imported, 30-skipped toast on the canvas. Verified the live and canvas View details actions point to the [separate Roles report](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=981-4214). The report retains download, corrected upload and return actions.
+
+## Design (Latest) POC forms and Excel — 21 December 2026
+
+In [Figma Present mode](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=903%3A17674&node-id=903-17675&starting-point-node-id=903%3A17675&scaling=scale-down), the sidebar opened Roles, Candidates, Clients and Job Search. My profile opened from the account area, and Log out led to the signed-out mockup. The Role, Candidate and Client edit forms opened from the original sample records. Checked the Role title and existing Client inputs, the Candidate name and contact validation, and the Client name input. Successful sample adds showed confirmations. Role and Client also showed sample new rows, and the Candidate confirmation dismissed from the directory.
+
+The Roles and Candidates imports now return directly to their listing. Present mode verified the toast for one role imported and four skipped after deselection, two roles imported and three skipped, and two candidates imported and three skipped. View details opened the Roles report with matching counts. Dismiss cleared the Candidates toast and the Roles button was disabled with zero rows selected. Workbook download, spreadsheet parsing and Supabase authentication are implementation work.
+
+## Job Search prototype — 21 December 2026
+
+Reviewed the [13 editable desktop frames](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=883-10897) and read back 25 native prototype links. Figma Present mode verified the sidebar entry, five-day import, first result, Contacted confirmation and return through Roles. The return showed three newly found postings, five earlier unreviewed postings and the previously contacted role with its note. One listing showed 15 December as Posted and 18 December as First found. Refresh returned to the same inbox counts.
+
+[Start the walkthrough](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=883-10913&starting-point-node-id=883%3A10913&scaling=scale-down) from Roles. The sample search uses Hong Kong, Software & IT and both job boards. The filters, source links and alternate status options serve as visual references. Scans, dates, listings and outreach are simulated.
+
+## Company detail contact directory — 21 December 2026
+
+Reviewed the [four company detail tabs](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=892-12578) at 1280, 1440 and 1600 px. All 170 inspected component links resolved. The Figma action readback passed 79 checks covering all six contact selections, all 12 responsibility and role combinations, reset and fresh entry.
+
+In [Present mode](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=892-12620&starting-point-node-id=892%3A12620&scaling=scale-down), opening Aster Labs from Companies landed on People. Interviewers combined with Data Engineer showed Suki Leung. The filter and selected preview were retained after visiting Roles and returning to People. Activities and Detail opened, and Ada Cheung’s preview opened the Senior Backend Engineer pipeline. Six sample contacts are fictional. Search and Add contact are visual controls.
+
+## Companies listing prototype — 21 December 2026
+
+Reviewed the [editable Companies directory](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=872-10638) at 1280, 1440 and 1600 px. All 69 inspected instances resolved. The layout uses Plain fonts and editable layers. At 1280 the left list scrolls while the headings and result count stay visible.
+
+A readback simulation passed 177 checks covering all 12 previews and 36 combinations of quick view and industry, including 14 empty results. In [Present mode](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=872-10638&starting-point-node-id=872%3A10638&scaling=scale-down), Northstar Digital updated the preview, In discussion showed Cedarline and Lantern, and adding Retail showed the empty state. Clear filters restored the directory. Aster Labs opened its role pipeline and Companies returned to the list. Search input and Add company are visual controls.
+
+## Find candidates prototype — 21 December 2026
+
+Reviewed the [four full-page states](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=866-9906) at 1280, 1440 and 1600 px. The checked frames used the existing Plain fonts and editable components. Candidate preview and selection were checked independently.
+
+In [Figma Present mode](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=860-9347&starting-point-node-id=860%3A9347&scaling=scale-down), Find candidates opened the criteria page from the role. A criteria change persisted after editing from results. The loading screen advanced automatically. Previewing Victor did not check his row. Carmen and Sonia were selected, and Add to pipeline showed only their two new rows, with 10 active candidates and five Identified. A fresh search restored the role-brief defaults. Results and writes are simulated.
+
+## Role detail prototype — 21 December 2026
+
+Reviewed the editable [Role detail frames](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=860-9273) and the Find candidates preview. The three tabs fit the 1280, 1440 and 1600 px desktop widths checked. Component links resolved and the design uses the existing Plain font families. No flattened screen images were found.
+
+In [Figma Present mode](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=860-9347&starting-point-node-id=860%3A9347&scaling=scale-down), Interview showed Adrian and Mina. Offer showed the empty state and All candidates reset the filter. View follow-up opened Activities, Client contact isolated the client brief check-in, and Brief & terms opened from the tabs. Find candidates opened and closed over the Brief & terms tab. The Roles breadcrumb returned to Split and the Aster Labs View pipeline action opened the new detail page again. The other preview route was checked through Figma's saved interaction data. Edit role and Add log are visual controls. The candidate preview uses fictional records and static evidence.
+
+## Candidate listings and walkthrough — 20 December 2026
+
+Checked the [three layouts](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=835-4602) at desktop widths of 1280, 1440 and 1600 px. All 624 inspected instances resolved. Each of the 12 screen components has one linked instance in the [walkthrough](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=835-9272). The original section’s interaction readback matched its pre-edit version.
+
+A simulation of stored Figma actions passed 924 assertions covering the three layouts, filters, all 12 selections, profile navigation, weights, inline and footer actions, and all six orders of linking the three sample roles. This checks authored logic independently of playback.
+
+In Figma Present mode, Find roles persisted from Split to Table, Anna Leung’s row opened her brief, and Mina’s Board card led through Split to her profile and Add log. Save log and the Candidates link returned to Split. Starting on the supplied list, the three tabs opened. A 0.5× salary weight put Meridian first at 68 of 75 after loading. Review selected role and the follow-up toggle led to three active opportunities. A repeat search showed only Cedarline and Lantern. Live keyboard coverage, screen reader behaviour and every alternative branch remain unverified. These checks used fictional design data only.
+
+## Roles layout comparison — 14 December 2026
+
+Inspected the three [Roles layouts](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=814-4052), [role finder](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=817-4542) and [preview](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=816-4528). Checked layout at 1280, 1440 and 1600 px. All 367 inspected component references resolved. A simulation of saved Figma interactions passed 395 assertions covering navigation, quick filters, 18 roles in each layout, pipeline counts, 16 search and work setup combinations, reset and dismissal.
+
+The finder uses preset searches. Sorting, grouping changes, role creation, Find candidates and the full pipeline controls are visual references. Present mode, live keyboard behaviour and screen reader support remain unverified. No app or data changes were made.
+
+## Candidate prototype checks — 14 December 2026
+
+Reviewed Figma renders of the three candidate tabs, the linked state, loading, both ranked lists, the two new matching components and the updated guide. The header is a sibling of the clipped vertical scrolling body. Layout inspections at 1600, 1440 and 1280 px found no unintended direct-child overflow or off-grid authored spacing. The temporary width checks were removed. All 245 inspected instances resolved to components. Selected Plain foreground and background pairs measured between 5.92 and 16.34 to one.
+
+A simulation of saved Figma interaction data passed 122 assertions including navigation before and after linking, dismissal, automatic progress to results, each selection, the candidate return path and both Cedarline follow-up choices. The desktop session expired before Present mode could be checked. Live playback, keyboard focus and assistive technology remain unverified. No application or database tests were run for this Figma change.
+
+### Follow-up to the five design comments
+
+Reviewed the revised candidate tabs, linked opportunity, CV preview and guided log. Inspected layouts at 1280, 1440 and 1600 px. All 317 component instances inspected resolved. Also checked the filled log, filtered saved event and optional task at 1280 px. Removed the temporary test copies.
+
+The original 122 interaction checks passed again. Another 109 checks simulated the filter, preview and logging flows from saved Figma interactions, including clearing answers, resuming a draft and saving with and without a follow-up. Present mode and real application persistence remain untested.
+
+### Weighted matching and multi-role notes
+
+Inspected the revised header, pipeline, activity history, note editor, weights, loading, split results and review states. Desktop layout checks at 1280, 1440 and 1600 px found no unintended overflow. All 413 inspected component instances resolved. Sampled text contrast ranged from 5.63 to 16.34 to one.
+
+The saved Figma interactions passed 762 simulated matching checks. These cover all weight controls, all-off validation, reset, rank changes, all six linking orders, cancellation, optional follow-ups and empty results. Another 85 simulated checks covered typing, slash tags, drafts and saving. Inspected alternate result renders and removed the temporary copies. Present mode, live keyboard input, AI generation and application persistence remain unverified.
 
 ## Automated checks
 

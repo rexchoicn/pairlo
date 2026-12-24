@@ -2,13 +2,35 @@
 
 A private recruitment CRM and applicant-tracking POC for permanent placements. The full POC targets desktop and eventual partner review on the user's GoDaddy-managed domain.
 
-Batches 1–6 implement the private CRM/ATS, conversations/tasks, submission-through-placement records, Excel imports, global search, analytics and personal defaults. Batch 7 has deployed the first protected Vercel release at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its signed-in hosted checkpoint passed, including an approved task save/reload, draft guard, saved records, private CV download and supporting features. Final-domain setup and actual partner review remain pending. The full app workspace is not Git-initialized; the separate [public documentation hub](https://github.com/rexchoicn/pairlo) contains project records, not application source. Evidence and limits are in TESTING.md.
+The public [Pairlo design demo](https://pairlo-design-review.vercel.app/preview/roles) provides sample Roles, Candidates and Clients. In Job Search, anyone with the link can run a live LinkedIn search for the listings available to the Apify Actor. The results show the Apify charge for that run. Edits and saved searches reset on reload.
+
+The updated desktop POC opens on Roles with Candidates, Clients, Job Search and My profile in the sidebar. With the dev server running, [open the local preview](http://127.0.0.1:5173/preview/roles). Preview changes reset on a full reload. For a guided review, open Roles → Find candidates, then try Import Excel → Try 1,000 sample rows. Both Roles and Candidates also accept workbooks using the downloadable template.
+
+To review the recruiting workflow, add a lead in Job Search and confirm it as a role. Drag a candidate card to a stage or use **Move** on the card. Confirm in the dialog and add a note if useful. Moving to Placed also offers optional start and check-in dates. Clients shows Terms of Business and the check-ins linked to the company.
+
+Job Search lists saved searches as cards. Choose **New search**, enter a keyword, location and period, then choose **Save & run search**. Open a card to review its latest results or choose **Run again**. A LinkedIn result includes its available job details and an **Open on LinkedIn** link. **Job Chase** holds reviewed leads and manual leads.
+
+The local Job Search preview uses sample postings until you set `APIFY_TOKEN` in the ignored `.env.local` file and restart Vite. Create a token using the [Apify API token guide](https://docs.apify.com/platform/integrations/api). The local server makes the Actor requests. Each UAT run requests up to five listings from Apify with a US$0.02 maximum charge. Applying the selected posting period can return fewer results. Preview state lasts for the session.
+
+The private workspace uses the existing approved-account sign-in. It requires the Job Search migrations and the private server settings `APIFY_TOKEN` and `SUPABASE_SECRET_KEY` alongside the existing public Supabase configuration. The public demo runs live search through its own server function. See [hosting](HOSTING.md).
+
+The local preview can also read a private workbook snapshot. Use Python with `openpyxl` to refresh it from the supplied candidate and client workbooks. The script writes to the ignored `.local/` directory. Reload the local preview to view the new snapshot.
+
+```sh
+python3 scripts/prepare-workbook-preview.py "/path/to/candidates.xlsx" "/path/to/clients.xlsx"
+```
+
+**Earlier hosted release.** Batches 1–6 implement the private CRM/ATS, conversations/tasks, submission-through-placement records, Excel imports, global search, analytics and personal defaults. Batch 7 has deployed the first protected Vercel release at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its signed-in hosted checkpoint passed, including an approved task save/reload, draft guard, saved records, private CV download and supporting features. Final-domain setup and actual partner review remain pending. The full app workspace is not Git-initialized; the separate [public documentation hub](https://github.com/rexchoicn/pairlo) contains project records, not application source. Evidence and limits are in TESTING.md.
+
+## Job Collector v0.1
+
+This local experiment is separate from live Job Search. With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). No API keys are required. The first search needs internet access. Use `npm --prefix collector run benchmark` for the three-day Hong Kong title test or append `-- --deep` for a keyword search with indexed descriptions. See [verification](TESTING.md) and the local files `collector/README.md` and `collector/REPORT.md` for source rules, costs and limitations.
 
 ## Start with the project context
 
 Moving to another computer? Read [HANDOFF_NEW_PC.md](HANDOFF_NEW_PC.md) and transfer the private source ZIP. The public docs repository alone cannot restore or run the app.
 
-Read [START_HERE.md](START_HERE.md) for the product goal, current checkpoint and a prompt for business/design conversations. Then use [PROJECT_STATUS.md](PROJECT_STATUS.md), [PRODUCT_REFINEMENT.md](PRODUCT_REFINEMENT.md), [BACKLOG.md](BACKLOG.md) and the newest [DECISIONS.md](DECISIONS.md) entries. The current candidate review is in [Figma](FIGMA_CANDIDATES.md).
+For the updated code checkpoint, see [PROJECT_STATUS.md](PROJECT_STATUS.md). Read [START_HERE.md](START_HERE.md) for the product goal, current checkpoint and a prompt for business/design conversations. Then use [PROJECT_STATUS.md](PROJECT_STATUS.md), [PRODUCT_REFINEMENT.md](PRODUCT_REFINEMENT.md), [BACKLOG.md](BACKLOG.md) and the newest [DECISIONS.md](DECISIONS.md) entries. The current candidate review is in [Figma](FIGMA_CANDIDATES.md).
 
 GitHub is a docs-only hub. Public copies omit personal account details; [DOCS_SYNC.md](DOCS_SYNC.md) explains ongoing publication and cross-chat handoffs. The setup instructions below apply to the full local application workspace, which is not included in this repository.
 
@@ -18,10 +40,10 @@ Requires Node.js 24.x and npm. Verified locally with Node 24.18.0; the Vercel pr
 
 ```powershell
 npm ci
-Copy-Item .env.example .env.local
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 ```
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` using the project's API URL and publishable key. The current workspace already has this ignored file configured. Do not put a service-role key, secret API key, database password or personal access token in frontend configuration.
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` using the project's API URL and publishable key. The restored local workspace has the original public settings. Its project hostname currently fails DNS resolution. Fictional preview mode runs without a backend. See PROJECT_STATUS.md for hosted access. Do not put a service-role key, secret API key, database password or personal access token in frontend configuration.
 
 ```powershell
 npm run dev

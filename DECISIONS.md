@@ -483,3 +483,134 @@ Reconciliation: Before export, read remote main at 6224891963e789c3bf595733af90f
 
 State and verification boundary: Saved business records, saved drafts, Auth and uploaded CVs use the existing hosted Supabase project; metadata reports ACTIVE_HEALTHY at handoff. Browser-only unsaved edits and machine credentials do not migrate. ZIP entry/hash and documentation-publication checks validate the export, not a restored/new-PC runtime. Do not recreate/reset/reseed the hosted backend. The original source folder remains intact until the owner copies the packages, configures private frontend settings and verifies the restored app. A future private source-control baseline still requires an explicit request.
 
+## DEC-047 | 2026-11-27 | Continue candidate matching design in the published Plain system
+
+The owner requested a P0 Figma refinement of the newer Plain Overview and Opportunities, with previous designs preserved. The scope covers two-way candidate-to-role evidence, search-only criteria, and explicit review before linking. The design is ready for owner review. Prototype acceptance and implementation remain separate decisions.
+
+The [matching refinement](https://www.figma.com/design/5ZDRXCDj97A00pgYFniMnN/Pairlo?node-id=682-1390) keeps role requirements and candidate preferences independent. It distinguishes missing evidence from a known conflict and represents linking as an internal opportunity. The Cedarline example starts at Identified with outreach Not contacted and interest Unknown. The optional follow-up is opt-in in the prototype. The existing app can link an opportunity. Whether linking and task creation should occur in one action still needs agreement. See [FIGMA_CANDIDATES.md](FIGMA_CANDIDATES.md) for the fictional fixture and verification.
+
+## DEC-048 | 2026-12-14 | Three candidate tabs and ranked role suggestions
+
+The owner requested Opportunities, Activities and CV & files, removal of Overview, a sticky Next action and context specific to each tab. Find match should show progress and then a ranked list of opportunities with a short reason for each score.
+
+The [prototype](https://www.figma.com/proto/5ZDRXCDj97A00pgYFniMnN/Pairlo?page-id=611%3A2631&node-id=682-1560&starting-point-node-id=682%3A1560&scaling=scale-down) revises the entry to DEC-047 and retains the separate comparison of role requirements and candidate preferences, the search-only hybrid rule and explicit review before linking. The three scores are illustrative. The scoring method, data fields and production implementation remain open.
+
+## DEC-049 | 2026-12-14 | Candidate summary and logging during a call
+
+The owner requested a shorter candidate summary, opportunities that make stage easy to scan, sidebars without boxed cards, activity filters, support while logging a call and clearer document hierarchy.
+
+The [updated prototype](FIGMA_CANDIDATES.md) proposes selectable answers that build an interview note, a resumable draft and an optional follow-up. The prompts, example answers and save behaviour are proposals for review. DEC-048 still governs matching.
+
+## DEC-050 | 2026-12-14 | Candidate priorities, split results and multi-role notes
+
+The owner requested prominent actions, all six stage counts, a log and stage-change timeline, a pinned candidate overview and free-form notes with slash tags for several roles. This replaces the fixed-answer proposal in DEC-049. The new search step lets recruiters exclude or weight individual candidate details before matching. The selected role appears beside the list, and every row offers Add to candidate.
+
+The [Figma prototype](FIGMA_CANDIDATES.md) extends DEC-048 with example point values, a review before linking and an optional follow-up for each role. The scoring formula, AI service and production implementation remain undecided.
+
+## DEC-051 | 2026-12-21 | Hosted Supabase for the initial release
+
+The owner confirmed using hosted Supabase first after comparing the cloud setup with a local Windows app. This reaffirms DEC-009 and the hosted POC direction in DEC-012. A local Windows edition is deferred. Plan selection remains open.
+
+## DEC-052 | 2026-12-21 | Four POC destinations and record entry
+
+The owner specified Roles, Candidates, Clients and Job Search as the four POC sidebar destinations. Clients is the user-facing name for the Companies directory. My profile lives in the account area and provides Log out. The first Design (Latest) handoff includes manual add and edit for Roles, Candidates and Clients, plus Excel import for Roles and Candidates. This records the approved interface scope. Implementation and workbook formats are tracked in UX-016.
+
+## DEC-053 | 2026-12-21 | Larger Excel review and correction design
+
+The owner requested designs for approximately 1,000 Roles or Candidates rows per workbook, with inline correction, explicit import of ready rows and a skipped-row workbook for Excel cleanup. The prototype uses a client lookup for a role and email validation for a candidate. Both import results return to the listing, with imported and skipped counts and a link to the skipped-workbook download. The skipped file design preserves original worksheet row numbers, uploaded values and the reason each row was skipped.
+
+This extends the interface in DEC-052 and the confirmed review-before-write workflow in DEC-006. Real workbook handling, the Roles template and the larger-batch implementation remain tracked in UX-016.
+
+## DEC-054 | 2026-12-21 | Reuse the application stack for the latest desktop design
+
+The owner approved reusing the previous stack and specified the updated interface for coding. The four POC destinations use the December Design (Latest) page. The restored React/Vite application provides the new routes and uses the existing approved-user Supabase authentication, recruitment data and private-file services. Local development includes an explicitly labeled fictional-data preview for design review.
+
+## DEC-055 | 2026-12-21 | Simplify the Roles directory and candidate identity
+
+The owner chose the split layout as the Roles directory. The Add role dropdown holds single-role creation and Excel import. The Filters button opens a status dialog with an explicit Apply filters action. Candidate people are identified by name in the roster, profile and previews.
+
+This confirms the Roles layout choice under UX-013 and refines the entry controls in DEC-052.
+
+## DEC-056 | 2026-12-21 | Refine the listings and role-led candidate search
+
+The owner removed Find Match from candidate profiles for the POC. The Roles search retains per-criterion priorities, side-by-side review and bulk add. This replaces the candidate-led matching portion of DEC-048 and DEC-050.
+
+Selected record previews use a common icon link for the full page. Quick-filter tabs are hidden in search listings, and the directory filter controls retain their options. The pipeline uses icons beside its text labels. The sample Clients directory uses original fictional client logos.
+
+## DEC-057 | 2026-12-21 | Focus the candidate search and directory
+
+The owner chose a full-window layout for Find candidates, with the workspace sidebar and the top step bar removed throughout the flow. The Candidates directory uses a single split layout. This applies the single-view choice from DEC-055 to Candidates and refines the search layout in DEC-056.
+
+## DEC-058 | 2026-12-21 | Use consistent client logos across the workspace
+
+The owner requested recognizable real logos and consistent branding wherever a client image appears. This supersedes the fictional illustrated logos from DEC-056. The desktop preview pairs the KPMG, EY, PwC and Deloitte logos with matching company names. Jobs, contacts and relationships in the preview are fictional. A shared logo lookup serves the Clients directory and full detail, the Roles directory and full detail, and candidate opportunities. The company name serves as the label when there is no matching logo.
+
+## DEC-059 | 2026-12-21 | Use workbook pools, prioritize client contacts and confirm job leads
+
+The owner requested a local preview based on two recruiting workbooks. Candidate worksheets become talent pools. Client contact suggestions use the company recorded on each row, favor assigned hiring contacts, and use explicit titles for other suggestions. Job Chase stays in Job Search as a lead list. An explicit role confirmation creates one role and keeps a link back to the original lead and outreach.
+
+The implementation uses a private development snapshot with tab-scoped preview changes. Hosted data and the workbook originals remain outside the preview write path.
+
+## DEC-060 | 2026-12-21 | Carry recruiter follow-ups through placement in the local preview
+
+The owner kept the four workspace pages and approved editable Terms of Business status in Clients, dated follow-ups, a Placed outcome in the role pipeline, and manual lead entry in Job Search. Role confirmation shows the client terms. A pipeline follow-up appears on its linked role, candidate and client. A placement records the start and check-in dates, with check-in completion shared by the linked records. These actions run in the local preview session.
+
+## DEC-061 | 2026-12-21 | Use a gray workspace canvas and flat listing rows
+
+The owner chose a light gray canvas for the single-level navigation and a white main panel with a light gray border. The four workspace listings use square-edged rows that touch, with one divider between adjacent records. The selected row keeps its tint so it stays easy to identify alongside the record preview.
+
+## DEC-062 | 2026-12-21 | Green brand, shared record previews and pipeline board
+
+The owner chose a sharp green brand color and an image for each client in the demo. Named companies without a verified logo use a shared initials mark. The four listing previews use their full record content in the narrower pane and a fullscreen icon that opens the same record and tab.
+
+The workbooks record individual milestones in free text. The recruiting diagram shows sourcing, interviews, offers and placements. The role board uses the existing Identified → Screening → Submitted → Interview → Offer sequence, followed by the Placed and Closed outcome columns. A drag or the Move button opens confirmation with an optional note. The local preview can place a candidate with optional start and check-in dates. A cancelled move leaves the card in its current lane.
+
+## DEC-063 | 2026-12-22 | Open candidate profiles from results and return directly to Roles
+
+The owner chose row selection for the Find candidates preview. Results use the same profile content as the Candidates directory. Checkboxes independently select records for the pipeline, and expanding the profile preserves the results and checked candidates on return.
+
+This refines DEC-057. A successful add returns to the Roles directory with the originating role selected and its pipeline showing. A toast reports the outcome of the add.
+
+## DEC-064 | 2026-12-22 | Start manual Job Chase with the recruiter's query
+
+The owner chose manual Job Chase for the POC. The goal is to reduce the time recruiters spend repeating searches and reviewing new openings each day. New discovery searches start from criteria the recruiter enters or chooses from their saved queries. Recruiters review listings at the source and decide which openings to capture and follow up in Pairlo.
+
+As defined in DEC-059, a Job Chase lead becomes a Role when the recruiter confirms it. Add lead also supports opportunities found through referrals, calls and other sources.
+
+## DEC-065 | 2026-12-22 | Start an Apify search on the recruiter's action in Pairlo
+
+The owner clarified that manual refers to the recruiter starting the search inside Pairlo. The recruiter supplies a query and chooses when to run it. The intended Apify integration fetches LinkedIn and JobsDB Hong Kong postings for review in Job Search. This supersedes DEC-064's description of reviewing search results at the source.
+
+The recruiter chooses which results to pursue as Job Chase leads. A lead becomes a Role after confirmation. The comparison of Apify Actors informs provider selection. Live Hong Kong coverage and the terms for collecting, storing and displaying results remain to be verified before integration.
+
+## DEC-066 | 2026-12-23 | Public design demo for partner review
+
+The owner requested a public site for their partner to try the local UI. A separate static Vercel project serves the four workspace pages using fictional records, including a Job Chase lead and sample talent pools. The demo opens without an account and keeps edits in the browser until reload. The deployment inputs are the compiled demo assets and public routing configuration. See [hosting](HOSTING.md) and [verification](TESTING.md).
+
+## DEC-067 | 2026-12-23 | Save LinkedIn searches as cards
+
+The owner chose separate search cards for each keyword, location and posting period. Opening a card shows the results and available posting fields with a link to the original source. The first supported board is LinkedIn through the Curious Coder Actor.
+
+Saving and running a new search or choosing Run again starts a single Actor run. The private workspace stores the latest successful results under the approved recruiter's search and retains existing outreach when a posting reappears. A preview lead created from a posting retains its source link. The original lead still requires role confirmation. This refines DEC-061 and DEC-065 for Job Search.
+
+## DEC-068 | 2026-12-23 | Enable live LinkedIn testing on the public Vercel demo
+
+The owner requested live Apify results on the existing Vercel demo with up to five listings per search. The demo opens in sample mode. A tester access code enables the server-side Actor run, and a signed receipt tracks that run across function invocations. The demo keeps search records in the current browser session. This extends DEC-066 with a live Job Search option.
+
+The hosted Product Specialist test for Hong Kong displayed one posting from five retrieved. The Apify run reported about US$0.01 in usage. See [verification](TESTING.md).
+
+## DEC-069 | 2026-12-23 | Open the live search form to demo visitors
+
+The owner requested the production-style Job Search flow on the public demo. Visitors start live searches directly from **New search**. The five-listing and US$0.02 Actor charge caps apply per run. The function limits rapid starts per client on each instance. This supersedes the access-code requirement in DEC-068.
+
+## DEC-070 | 2026-12-23 | Raise the public Job Search test limit
+
+The owner requested larger search results on the public demo to evaluate coverage and cost. The hosted run requests up to 100 LinkedIn listings, with an Actor charge ceiling of US$0.21. The three- and five-day limits apply to the source query. This supersedes the per-run caps in DEC-069 for the hosted demo. The local and private workspaces use a five-listing limit and a US$0.02 Actor charge ceiling.
+
+## DEC-071 | 2026-12-23 | Use the source's available job results on the public demo
+
+The owner clarified that 100 jobs was an example for pricing and asked for the public demo to retrieve all listings available to the Actor for the chosen query. Hosted searches use the Actor's default runtime and the source's result availability, without a Pairlo result or spending ceiling. Pairlo displays the Apify-reported usage cost on each run and refreshes it while billing settles. This supersedes the hosted limits in DEC-070.
+
+## DEC-072 | 2026-12-24 | Evaluate job discovery independently of live Job Search
+
+The owner requested local discovery across employers and countries without a predefined company list, prioritizing zero paid API and AI inference costs. The experiment uses public data feeds, dynamically discovered employer boards and permitted saved pages. Evaluation separates title matches, keyword matches, source-field agreement and broader coverage. The live LinkedIn runner, hosted release and DEC-071 remain unchanged.

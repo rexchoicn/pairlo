@@ -1,6 +1,6 @@
 # Pairlo: shared project context
 
-Last updated: 2026-11-17 (Asia/Singapore).
+Last updated: 2026-12-24 (Asia/Hong_Kong).
 
 This is the short starting point for product/business conversations. Read [PROJECT_STATUS.md](PROJECT_STATUS.md) for current implementation, [PRODUCT_REFINEMENT.md](PRODUCT_REFINEMENT.md) for proposals, [DECISIONS.md](DECISIONS.md) for accepted decisions and [BACKLOG.md](BACKLOG.md) for the next work. The [GitHub documentation hub](https://github.com/rexchoicn/pairlo) is the shared published copy.
 
@@ -14,15 +14,18 @@ The first reviewers are based in Hong Kong. The current private POC targets desk
 
 ## What exists now
 
+- Job Collector v0.1 is a separate local experiment with free public feeds and an international index. The first Hong Kong Product Specialist test found zero matching titles. The public Job Search still uses Apify. See [testing](TESTING.md).
+
 - Working CRM/ATS: companies, shared people/candidate identity, contacts, roles, candidate-role applications and recruiting history.
 - Conversations, follow-ups, Tasks/Today, recorded submissions, feedback, interviews, offers and placements.
 - Fee agreements with company defaults and role overrides; explicit placement basis/percentage or fixed fee; manual invoice/payment/guarantee records. These record outside actions rather than sending money or invoices.
 - Excel templates, validation/review/import for companies, contacts and candidates, with explicit reuse and no overwriting of existing saved fields; search, reporting, defaults and separate private drafts.
 - Supabase authentication/database/private CV storage. Individual accounts are isolated. Shared agency/team data is not implemented.
-- A protected hosted POC at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its UI is older than the latest local refinements. Final-domain and actual partner acceptance remain pending.
+- A public [Pairlo design demo](https://pairlo-design-review.vercel.app/preview/roles) with Roles, Candidates, Clients and Job Search. It opens without a login, uses fictional records, and resets edits on reload.
+- The earlier authenticated POC at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Final-domain and partner acceptance for that workspace are pending.
 - A realistic **fictional** review portfolio: 12 companies, 60 candidates, 30 roles, 180 applications, 140 conversations and eight placements. Its six-month chronology is sample data, not six months of actual customer usage.
 
-Current technical evidence: the latest local runtime checkpoint has 236 passing tests across 26 files, plus the recorded build/type/format and browser/database checks. Those are prior checks; a documentation publication does not rerun them. [TESTING.md](TESTING.md) distinguishes verification dates, limits and remaining acceptance.
+The design demo passed 249 tests across 30 files, with build, type and formatting checks. The public site passed anonymous access and browser workflow checks. [TESTING.md](TESTING.md) records the evidence by release.
 
 ## Current design checkpoint
 
