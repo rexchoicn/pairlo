@@ -618,3 +618,13 @@ The owner requested local discovery across employers and countries without a pre
 ## DEC-073 | 2026-12-24 | Extend local Hong Kong job discovery
 
 The owner requested more Hong Kong coverage at zero paid API and inference cost. Extend DEC-072 with public feeds, bounded employer career pages and posting-status checks. Measure the earlier and expanded source sets at the same cutoff and distinguish remote eligibility from confirmed local workplaces. Under the [JobsDB terms](https://hk.jobsdb.com/terms) and [SEEK integration requirements](https://developer.seek.com/), keep JobsDB comparison manual until authorized access exists. No changes to live Job Search or hosting.
+
+## DEC-074 | 2026-12-24 | Use a compact client demo and adjustable workspace layout
+
+The owner requested about ten realistic sample clients with real logos, a collapsible sidebar and adjustable list and preview panes on Roles, Candidates and Clients. The local preview opens on ten branded companies with fictional contacts. Its client search still reaches the workbook directory. Companies without a logo use a neutral icon. This supersedes the initials fallback in DEC-062.
+
+Each divider can be dragged from either side of its line. The listing is at least 280 px wide and the preview is at least 380 px wide. The separator accepts the arrow keys, Home and End. The browser saves the sidebar setting and a separate split percentage for each directory.
+
+## DEC-075 | 2026-12-24 | Let recruiters start LinkedIn and Google searches locally
+
+The owner chose searches initiated by the recruiter in the independent collector. The same criteria generate links to LinkedIn Jobs, Google searches of LinkedIn listings and the Google Jobs view. The recruiter reviews results on the destination site and can save chosen links in the browser. Posting periods are requests to the search provider. Pairlo checks manually supplied dates and continues to validate public feed dates locally. The hosted Job Search follows DEC-071.

@@ -1,5 +1,19 @@
 # Verification
 
+## Job Collector v0.3 · 24 December 2026
+
+- The browser showed the Hong Kong Product Specialist example and three search destinations. Checked the generated LinkedIn location, keyword and three-day filter, the Google LinkedIn query and the Google Jobs view request. Selecting the Traditional Chinese title and location updated the queries. Broader regional scope and page-date controls worked. External result counts and enforcement of filters by those sites were outside this check.
+- Saving two URL forms of the same LinkedIn vacancy produced one saved item. The editor showed an unknown posting date, then flagged an older test date outside three days and inside 30 days. Reload retained the item. Removal restored an empty saved list.
+- Public feeds read 627,112 records in 58.94 seconds with partial HKU coverage. The title search returned zero. Removing the title yielded 161 jobs at 74 employer labels with 63 remote labels in 1.34 seconds. Paid API and inference charges were US$0.
+- TypeScript, formatting, 32 collector tests and 259 app tests passed. Checksums matched for the live Job Search files. The local collector runs separately on port 4186.
+
+## Client logos and adjustable workspace panes · 24 December 2026
+
+- The local Clients directory showed ten companies and loaded all ten brand images. The Microsoft logo also loaded in Roles and the Philips logo loaded in its client preview. A workbook company opened from its existing link and appeared in search. Clearing the search restored the ten-company view.
+- At a 1,280 px viewport, dragged from within 5 px of the divider on Roles, Candidates and Clients. The listing stopped at 280 px and the preview at 380 px. The role titles and contact directory fit at those limits. Home, End and the arrow keys adjusted the split. A saved split and the collapsed sidebar persisted across reload. Find candidates used the full page.
+- Fresh navigation through Clients, Roles and Candidates produced no warnings or errors. TypeScript, 259 tests, the production and demo builds, and Prettier passed.
+- The six added brand images are sourced from Wikimedia Commons. [Microsoft](https://commons.wikimedia.org/wiki/File:Microsoft_icon.svg) [Salesforce](https://commons.wikimedia.org/wiki/File:Salesforce.com_logo.svg) [Accenture](https://commons.wikimedia.org/wiki/File:Accenture.svg) [Philips](https://commons.wikimedia.org/wiki/File:Philips_shield_(2013).svg) [Siemens Healthineers](https://commons.wikimedia.org/wiki/File:Siemens_Healthineers_logo.svg) [Medtronic](https://commons.wikimedia.org/wiki/File:Medtronic_logo.svg)
+
 ## Job Collector v0.2 · 24 December 2026
 
 - At 08:05 UTC the paired three-day Hong Kong test found 164 unique listings across 76 employer labels against 109 across 39 with the earlier sources and identical cutoff. The 55 net additions (+50.5%) include a change from 48 to 63 locations labeled remote. Other locations can include multiple markets.

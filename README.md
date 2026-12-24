@@ -4,7 +4,9 @@ A private recruitment CRM and applicant-tracking POC for permanent placements. T
 
 The public [Pairlo design demo](https://pairlo-design-review.vercel.app/preview/roles) provides sample Roles, Candidates and Clients. In Job Search, anyone with the link can run a live LinkedIn search for the listings available to the Apify Actor. The results show the Apify charge for that run. Edits and saved searches reset on reload.
 
-The updated desktop POC opens on Roles with Candidates, Clients, Job Search and My profile in the sidebar. With the dev server running, [open the local preview](http://127.0.0.1:5173/preview/roles). Preview changes reset on a full reload. For a guided review, open Roles → Find candidates, then try Import Excel → Try 1,000 sample rows. Both Roles and Candidates also accept workbooks using the downloadable template.
+The updated desktop POC opens on Roles with Candidates, Clients, Job Search and My profile in the sidebar. Sample record changes reset on a full reload. For a guided review, open Roles → Find candidates, then try Import Excel → Try 1,000 sample rows. Both Roles and Candidates accept workbooks using the downloadable template. [Open the local preview](http://127.0.0.1:5173/preview/roles).
+
+Use the button next to Pairlo to collapse the sidebar. On Roles, Candidates and Clients, drag the divider between the list and preview. The browser remembers the split for each page. Clients starts with ten sample companies and their brand logos. Searching Clients also looks through records in the local workbook.
 
 To review the recruiting workflow, add a lead in Job Search and confirm it as a role. Drag a candidate card to a stage or use **Move** on the card. Confirm in the dialog and add a note if useful. Moving to Placed also offers optional start and check-in dates. Clients shows Terms of Business and the check-ins linked to the company.
 
@@ -22,9 +24,11 @@ python3 scripts/prepare-workbook-preview.py "/path/to/candidates.xlsx" "/path/to
 
 **Earlier hosted release.** Batches 1–6 implement the private CRM/ATS, conversations/tasks, submission-through-placement records, Excel imports, global search, analytics and personal defaults. Batch 7 has deployed the first protected Vercel release at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its signed-in hosted checkpoint passed, including an approved task save/reload, draft guard, saved records, private CV download and supporting features. Final-domain setup and actual partner review remain pending. The full app workspace is not Git-initialized; the separate [public documentation hub](https://github.com/rexchoicn/pairlo) contains project records, not application source. Evidence and limits are in TESTING.md.
 
-## Job Collector v0.2
+## Job Collector v0.3
 
-The local collector runs independently of live Job Search. With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). No API keys are required. The first search needs internet access. Hong Kong searches add employer sites, Science Park jobs, direct posting feeds and explicitly eligible remote roles. JobsDB comparison is manual. Use `npm --prefix collector run benchmark` for the paired three-day title test or append `-- --deep` for keywords with indexed descriptions. See [verification](TESTING.md) and local files `collector/README.md` and `collector/REPORT.md` for source rules, costs and limitations.
+With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). Choose **Try Product Specialist** or enter criteria. **Web search** opens LinkedIn Jobs, a Google search of LinkedIn postings or Google Jobs on demand. Paste selected job links into **Saved jobs** to keep them in this browser. **Public feeds** runs the independent local collector. **JobsDB HK** supports manual comparison. The tool uses zero paid API and AI inference calls.
+
+Use `npm --prefix collector run benchmark` for the three-day public feed title test or append `-- --deep` for keywords with indexed descriptions. See [verification](TESTING.md), `collector/README.md` and `collector/REPORT.md` in the local application folder.
 
 ## Start with the project context
 
