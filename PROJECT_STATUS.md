@@ -4,7 +4,7 @@ Last updated: 2026-12-24 (Asia/Hong_Kong).
 
 ## Current phase
 
-**Local Job Collector v0.3 · 24 December 2026.** The recruiter starts a LinkedIn Jobs, Google site search or Google Jobs query and saves selected links in the browser. Pairlo handles duplicate links and checks user-entered posting dates. The public feeds returned 161 Hong Kong jobs over three days, zero containing the Product Specialist title phrase, with partial HKU coverage. External result counts are unmeasured. Paid API and inference charges were US$0. See [setup](README.md) and [verification](TESTING.md).
+**Local Job Collector v0.3.1 · 24 December 2026.** Clicking **Search jobs** lists public LinkedIn postings inside the collector using Parallel’s free, rate-limited web search. The Hong Kong Product Specialist test showed nine distinct listings in 0.83 seconds. None supplied a verifiable posting timestamp for the three-day window. Public feeds returned zero title matches. API and inference charges were US$0. Coverage and freshness remain insufficient to replace hosted Job Search. See [setup](README.md) and [verification](TESTING.md).
 
 **Public design review · 23 December 2026.** Roles, Candidates, Clients and Job Search open without an account. Job Search runs live LinkedIn searches directly from **New search** and requests all available results for the query. The results show the reported Apify cost for the run. The live Product Specialist search in Hong Kong over three days returned 237 listings and cost US$0.47405. The workspace preview and saved searches reset on full reload. See [the demo](https://pairlo-design-review.vercel.app/preview/job-search), [hosting](HOSTING.md) and [verification](TESTING.md).
 

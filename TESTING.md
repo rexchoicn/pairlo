@@ -1,5 +1,13 @@
 # Verification
 
+## Job Collector v0.3.1 · 24 December 2026
+
+- The Product Specialist preset filled the form without searching. **Search jobs** returned ten indexed LinkedIn page hits in 0.94 seconds for Hong Kong over three days. One repeated job ID left nine distinct listings. Pressing Enter on the final build also returned nine in 0.83 seconds. Both displayed results inside Pairlo. The set varied between requests.
+- All nine displayed titles and locations matched the query. None had an exact posting timestamp. One pair of indexed copies showed conflicting ages. Hiding unverified dates produced zero rows. Saving a listing retained the original LinkedIn ID and an unknown date. Removing the test bookmark and switching between sources preserved the result table.
+- For the same query, Public feeds read 627,112 records in 1.53 seconds. There were 158 Hong Kong listings before the title filter and zero after it. HKU coverage remained partial. A separate Singapore Software Engineer seven-day request returned ten indexed listings in 0.81 seconds, all with unverified dates.
+- Paid API and AI inference charges were US$0. No Apify run was started. The historical 237 results for US$0.47405 came from a different run. Indexed counts cannot establish current availability or recall.
+- All 40 collector tests, 259 app tests, TypeScript and collector formatting passed. The local endpoint rejected cross-origin requests, empty criteria, invalid periods and uploaded HTML. Checksums matched for the live Job Search files. No deployment occurred.
+
 ## Job Collector v0.3 · 24 December 2026
 
 - The browser showed the Hong Kong Product Specialist example and three search destinations. Checked the generated LinkedIn location, keyword and three-day filter, the Google LinkedIn query and the Google Jobs view request. Selecting the Traditional Chinese title and location updated the queries. Broader regional scope and page-date controls worked. External result counts and enforcement of filters by those sites were outside this check.

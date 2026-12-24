@@ -24,9 +24,11 @@ python3 scripts/prepare-workbook-preview.py "/path/to/candidates.xlsx" "/path/to
 
 **Earlier hosted release.** Batches 1–6 implement the private CRM/ATS, conversations/tasks, submission-through-placement records, Excel imports, global search, analytics and personal defaults. Batch 7 has deployed the first protected Vercel release at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its signed-in hosted checkpoint passed, including an approved task save/reload, draft guard, saved records, private CV download and supporting features. Final-domain setup and actual partner review remain pending. The full app workspace is not Git-initialized; the separate [public documentation hub](https://github.com/rexchoicn/pairlo) contains project records, not application source. Evidence and limits are in TESTING.md.
 
-## Job Collector v0.3
+## Job Collector v0.3.1
 
-With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). Choose **Try Product Specialist** or enter criteria. **Web search** opens LinkedIn Jobs, a Google search of LinkedIn postings or Google Jobs on demand. Paste selected job links into **Saved jobs** to keep them in this browser. **Public feeds** runs the independent local collector. **JobsDB HK** supports manual comparison. The tool uses zero paid API and AI inference calls.
+With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). Enter criteria or choose **Try Product Specialist**. On **LinkedIn jobs**, click **Search jobs** or press Enter. Pairlo sends the criteria to [Parallel’s free web index](https://parallel.ai/mcp) and lists matching public LinkedIn postings here. Coverage is partial. Uncheck **Include unverified dates** to require an exact timestamp within the selected period. **Save** keeps an individual bookmark in this browser.
+
+**External links** offers optional searches on LinkedIn and Google. **Public feeds** runs independently. **JobsDB HK** supports manual comparison. Searches run on demand with zero paid API and inference charges.
 
 Use `npm --prefix collector run benchmark` for the three-day public feed title test or append `-- --deep` for keywords with indexed descriptions. See [verification](TESTING.md), `collector/README.md` and `collector/REPORT.md` in the local application folder.
 

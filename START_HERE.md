@@ -14,7 +14,7 @@ The first reviewers are based in Hong Kong. The current private POC targets desk
 
 ## What exists now
 
-- Job Collector v0.3 is a local tool. Recruiters can open LinkedIn or Google searches on demand, save selected links in their browser and run the public feeds independently. The hosted Job Search uses Apify. See [setup](README.md) and [testing](TESTING.md).
+- Job Collector v0.3.1 is a local tool. Recruiters start searches, review a sample of public LinkedIn postings in Pairlo and save selected jobs in the browser. Parallel’s web index supplies the sample. Dates can be unverified. Hosted Job Search still uses Apify. See [setup](README.md) and [testing](TESTING.md).
 
 - Working CRM/ATS: companies, shared people/candidate identity, contacts, roles, candidate-role applications and recruiting history.
 - Conversations, follow-ups, Tasks/Today, recorded submissions, feedback, interviews, offers and placements.

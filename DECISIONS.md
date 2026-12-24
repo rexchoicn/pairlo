@@ -628,3 +628,9 @@ Each divider can be dragged from either side of its line. The listing is at leas
 ## DEC-075 | 2026-12-24 | Let recruiters start LinkedIn and Google searches locally
 
 The owner chose searches initiated by the recruiter in the independent collector. The same criteria generate links to LinkedIn Jobs, Google searches of LinkedIn listings and the Google Jobs view. The recruiter reviews results on the destination site and can save chosen links in the browser. Posting periods are requests to the search provider. Pairlo checks manually supplied dates and continues to validate public feed dates locally. The hosted Job Search follows DEC-071.
+
+## DEC-076 | 2026-12-24 | Show user-initiated LinkedIn results inside the collector
+
+The owner clarified that manual search means the recruiter starts the flow and reviews the returned listings in Pairlo. This supersedes the destination-first flow in DEC-075 and applies the interaction from DEC-065 to the independent collector. There is no schedule. Opening a posting or an external search is optional.
+
+The local implementation sends search criteria to [Parallel web search](https://parallel.ai/mcp) for a limited sample of public LinkedIn job pages at zero paid API and inference cost. Pairlo groups listings by job ID, separates unverified dates and keeps only individually saved bookmarks in the user's browser. Index freshness, ranking and coverage can differ from LinkedIn. Hosted Job Search under DEC-071 remains unchanged.
