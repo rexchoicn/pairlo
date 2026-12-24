@@ -1,5 +1,13 @@
 # Verification
 
+## Job Collector v0.2 · 24 December 2026
+
+- At 08:05 UTC the paired three-day Hong Kong test found 164 unique listings across 76 employer labels against 109 across 39 with the earlier sources and identical cutoff. The 55 net additions (+50.5%) include a change from 48 to 63 locations labeled remote. Other locations can include multiple markets.
+- HKSTP added 29 unique rows, Himalayas 14, HKU 3, Bank of China (Hong Kong) 6, SmartRecruiters 3 and Lever 1. Fifteen additional feed rows overlapped the index. A posting-status check excluded one inactive indexed job. HKU returned HTTP 202 partway through. JobsDB supplied no data and the comparison panel only prepares manual search terms.
+- The Product Specialist title run read 627,109 records and returned zero in 4.218 seconds with 119 cache hits and four requests. The separate fully cached keyword run returned one Implementation Specialist in 2.980 seconds. A preliminary cold title pass before the final status check took 74.595 seconds with one Lever timeout. Paid APIs and inference cost US$0. The historical LinkedIn keyword run returned 237 for US$0.47405. Source and date differences prevent a recall estimate.
+- A separate offline check found agreement on title, time and Hong Kong eligibility for 71/71 eligible rows from the six additions. The separate index audit matched title and timestamp for 92/92 selected rows and location for all 77 Hong Kong samples. Samples overlap and establish field agreement only.
+- TypeScript, formatting, 25 collector tests and all 259 app tests passed. The browser reproduced the benchmark preset, manual comparison panel, partial-source warning, empty title result and a broader search showing 162 listings with 63 remote labels after two rows aged out. Live search file checksums matched. No deployment occurred. Source code and raw evidence remain local.
+
 ## Job Collector v0.1 · 24 December 2026
 
 - The isolated local collector passed TypeScript, formatting and 15 automated tests. Pairlo typechecking and all 259 app tests passed. Live Job Search server, API and query files retained their original checksums. No app release or integration occurred.

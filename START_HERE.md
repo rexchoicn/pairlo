@@ -14,7 +14,7 @@ The first reviewers are based in Hong Kong. The current private POC targets desk
 
 ## What exists now
 
-- Job Collector v0.1 is a separate local experiment with free public feeds and an international index. The first Hong Kong Product Specialist test found zero matching titles. The public Job Search still uses Apify. See [testing](TESTING.md).
+- Job Collector v0.2 is a local experiment. Expanded sources raised three-day Hong Kong coverage from 109 to 164 listings at a shared cutoff. The Product Specialist title search still returned zero. The public Job Search continues to use Apify. See [testing](TESTING.md).
 
 - Working CRM/ATS: companies, shared people/candidate identity, contacts, roles, candidate-role applications and recruiting history.
 - Conversations, follow-ups, Tasks/Today, recorded submissions, feedback, interviews, offers and placements.

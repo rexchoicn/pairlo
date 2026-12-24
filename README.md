@@ -22,9 +22,9 @@ python3 scripts/prepare-workbook-preview.py "/path/to/candidates.xlsx" "/path/to
 
 **Earlier hosted release.** Batches 1–6 implement the private CRM/ATS, conversations/tasks, submission-through-placement records, Excel imports, global search, analytics and personal defaults. Batch 7 has deployed the first protected Vercel release at [pairlo-poc.vercel.app](https://pairlo-poc.vercel.app). Its signed-in hosted checkpoint passed, including an approved task save/reload, draft guard, saved records, private CV download and supporting features. Final-domain setup and actual partner review remain pending. The full app workspace is not Git-initialized; the separate [public documentation hub](https://github.com/rexchoicn/pairlo) contains project records, not application source. Evidence and limits are in TESTING.md.
 
-## Job Collector v0.1
+## Job Collector v0.2
 
-This local experiment is separate from live Job Search. With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). No API keys are required. The first search needs internet access. Use `npm --prefix collector run benchmark` for the three-day Hong Kong title test or append `-- --deep` for a keyword search with indexed descriptions. See [verification](TESTING.md) and the local files `collector/README.md` and `collector/REPORT.md` for source rules, costs and limitations.
+The local collector runs independently of live Job Search. With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). No API keys are required. The first search needs internet access. Hong Kong searches add employer sites, Science Park jobs, direct posting feeds and explicitly eligible remote roles. JobsDB comparison is manual. Use `npm --prefix collector run benchmark` for the paired three-day title test or append `-- --deep` for keywords with indexed descriptions. See [verification](TESTING.md) and local files `collector/README.md` and `collector/REPORT.md` for source rules, costs and limitations.
 
 ## Start with the project context
 

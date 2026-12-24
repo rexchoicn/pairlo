@@ -614,3 +614,7 @@ The owner clarified that 100 jobs was an example for pricing and asked for the p
 ## DEC-072 | 2026-12-24 | Evaluate job discovery independently of live Job Search
 
 The owner requested local discovery across employers and countries without a predefined company list, prioritizing zero paid API and AI inference costs. The experiment uses public data feeds, dynamically discovered employer boards and permitted saved pages. Evaluation separates title matches, keyword matches, source-field agreement and broader coverage. The live LinkedIn runner, hosted release and DEC-071 remain unchanged.
+
+## DEC-073 | 2026-12-24 | Extend local Hong Kong job discovery
+
+The owner requested more Hong Kong coverage at zero paid API and inference cost. Extend DEC-072 with public feeds, bounded employer career pages and posting-status checks. Measure the earlier and expanded source sets at the same cutoff and distinguish remote eligibility from confirmed local workplaces. Under the [JobsDB terms](https://hk.jobsdb.com/terms) and [SEEK integration requirements](https://developer.seek.com/), keep JobsDB comparison manual until authorized access exists. No changes to live Job Search or hosting.
