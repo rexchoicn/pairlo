@@ -1,5 +1,12 @@
 # Verification
 
+## Public Job Collector · 26 December 2026
+
+- The [public site](https://pairlo-job-collector.vercel.app/) returned HTTP 200 without cookies or sign-in. All seven public assets matched the release. HTTPS, CSP, noindex, frame denial, MIME protection, permissions and referrer headers were present. The search endpoints rejected a foreign origin and an HTML payload. Responses specified private, no-store caching.
+- The browser preset and **Search jobs** returned ten indexed LinkedIn hits for Product Specialist in Hong Kong over three days. Deduplication left nine listings in 0.72 seconds, all with unverified dates. Saving and removing one bookmark worked. Switching tabs retained the table. The public feeds panel omitted local file and full description options.
+- A separate seven-day Hong Kong feed request with no title read 622,275 records and returned 236 matches in 16.865 seconds. The 25 December index and all requested feeds responded. This broader query cannot be compared to the three-day title benchmark. Paid API and inference charges were US$0.
+- The collector passed 44 tests, TypeScript and formatting. Both packaged function entry points loaded. The main application passed 259 tests, typechecking, formatting and build with a bundle size warning. The live Job Search file checksums matched. Vercel reported no runtime errors during verification. Partner testing remains pending.
+
 ## Job Collector v0.3.1 · 24 December 2026
 
 - The Product Specialist preset filled the form without searching. **Search jobs** returned ten indexed LinkedIn page hits in 0.94 seconds for Hong Kong over three days. One repeated job ID left nine distinct listings. Pressing Enter on the final build also returned nine in 0.83 seconds. Both displayed results inside Pairlo. The set varied between requests.

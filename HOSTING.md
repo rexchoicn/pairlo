@@ -1,6 +1,16 @@
 # Pairlo hosting
 
-Last updated: 2026-12-23 (Asia/Hong_Kong).
+Last updated: 2026-12-26 (Asia/Hong_Kong).
+
+## Public Job Collector preview
+
+[Open Job Collector](https://pairlo-job-collector.vercel.app/) for independent partner testing. The dedicated `pairlo-job-collector` Vercel project uses the Hong Kong function region. Production deployment `PRIVATE_DEPLOYMENT_ID` reached READY on 26 December Hong Kong time. The 12-file release SHA256 is `e9ecabac241584aed98337b5ab022da27688f0ebffb729d8245479d3267e7be1`. The local workspace has no Git source commit.
+
+With Node 24 and the parent and collector dependencies installed, run `npm --prefix collector test` and `npm --prefix collector run build:public`. The latter prepares `.local/collector-public.json` without publishing. It contains only the browser assets, robots policy, two bundled functions, deployment configuration and dependency manifests. Publish that reviewed file list to the collector project only when authorized. Do not upload the full workspace, secrets, benchmark files, documents or local cache.
+
+Anyone with the URL can search. Indexing is discouraged. Each same-origin POST accepts up to 8 KiB of query fields. Per function instance and five-minute window, each visitor address gets up to eight LinkedIn searches and four public feed searches. Concurrent calls are bounded per instance. These controls are best effort. Provider quotas also apply. Responses request private, no-store caching. Only shared public feed inputs use temporary disk caching. Search criteria for LinkedIn go to [Parallel](https://parallel.ai/mcp). Each user sees their own results. Selected bookmarks stay in browser storage on this origin.
+
+The hosted feed view covers Open-Apply metadata, Jobicy and Hong Kong open data. The local edition retains direct employer checks, additional sources, deep searches and saved file imports. No paid fallback, scheduler, database connection or Apify token is configured for the preview. See [testing](TESTING.md).
 
 ## Public design demo
 

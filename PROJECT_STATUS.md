@@ -1,10 +1,10 @@
 # Project status
 
-Last updated: 2026-12-24 (Asia/Hong_Kong).
+Last updated: 2026-12-26 (Asia/Hong_Kong).
 
 ## Current phase
 
-**Local Job Collector v0.3.1 · 24 December 2026.** Clicking **Search jobs** lists public LinkedIn postings inside the collector using Parallel’s free, rate-limited web search. The Hong Kong Product Specialist test showed nine distinct listings in 0.83 seconds. None supplied a verifiable posting timestamp for the three-day window. Public feeds returned zero title matches. API and inference charges were US$0. Coverage and freshness remain insufficient to replace hosted Job Search. See [setup](README.md) and [verification](TESTING.md).
+**Job Collector v0.3.1 · 26 December 2026.** The [public partner preview](https://pairlo-job-collector.vercel.app/) is live in a separate Vercel project. No sign-in is needed. The three-day Hong Kong Product Specialist test showed nine distinct indexed LinkedIn listings in 0.72 seconds. None had a verifiable posting timestamp. API and inference charges were US$0. File imports, direct employer checks and full description searches remain local. Partner feedback and comparison against a contemporary reference sample are pending. See [walkthrough](PARTNER_REVIEW.md) and [verification](TESTING.md).
 
 **Public design review · 23 December 2026.** Roles, Candidates, Clients and Job Search open without an account. Job Search runs live LinkedIn searches directly from **New search** and requests all available results for the query. The results show the reported Apify cost for the run. The live Product Specialist search in Hong Kong over three days returned 237 listings and cost US$0.47405. The workspace preview and saved searches reset on full reload. See [the demo](https://pairlo-design-review.vercel.app/preview/job-search), [hosting](HOSTING.md) and [verification](TESTING.md).
 

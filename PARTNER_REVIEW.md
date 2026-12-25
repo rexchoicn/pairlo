@@ -1,8 +1,17 @@
 # Pairlo partner review
 
-Last updated: 2026-11-09 (Asia/Singapore). This is a walkthrough; completing the document is not evidence that a partner has tested the app.
+Last updated: 2026-12-26 (Asia/Hong_Kong). Partner feedback is pending.
 
-## Before starting
+## Try Job Collector without an account
+
+1. Open the [public Job Collector](https://pairlo-job-collector.vercel.app/) in a desktop browser. Choose **Try Product Specialist**, then **Search jobs**. This sends public job criteria to [Parallel](https://parallel.ai/customer-terms). Keep private candidate and client details out of the form.
+2. Review the Hong Kong listings. Compare the results with **Include unverified dates** turned off. Check actual posting dates and availability using the job title links.
+3. Select **Save** on a listing, then open **Saved jobs**. The bookmark stays in this browser. Try a different role or location.
+4. For a separate comparison, clear the title, enter Hong Kong, select seven days and use **Public feeds** → **Search public feeds**. The first run can take a minute.
+
+Please share which search you tried, how relevant the listings were and any missing or outdated jobs. The private workspace instructions below apply only to the separate CRM and ATS review.
+
+## Before starting the private workspace review
 
 Use a desktop browser and the final review URL supplied by the owner. The current provider URL is https://pairlo-poc.vercel.app; Vercel access protection may appear before Pairlo sign-in. The GoDaddy hostname and partner account are pending. Use the account/password handled privately by the owner. Public signup and self-service recovery are unavailable.
 

@@ -26,6 +26,10 @@ python3 scripts/prepare-workbook-preview.py "/path/to/candidates.xlsx" "/path/to
 
 ## Job Collector v0.3.1
 
+[Open the partner preview](https://pairlo-job-collector.vercel.app/). Anyone with the link can use **Try Product Specialist** followed by **Search jobs**. Use public job terms only. The preview uses the free Parallel web index, saves bookmarks in the current browser and runs independently of the paid design demo. See [partner review](PARTNER_REVIEW.md) and [hosting](HOSTING.md).
+
+### Run locally
+
 With Node 24 in the full application folder, run `npm --prefix collector ci --ignore-scripts` and `npm --prefix collector start`, then open [the local collector](http://127.0.0.1:4186). Enter criteria or choose **Try Product Specialist**. On **LinkedIn jobs**, click **Search jobs** or press Enter. Pairlo sends the criteria to [Parallel’s free web index](https://parallel.ai/mcp) and lists matching public LinkedIn postings here. Coverage is partial. Uncheck **Include unverified dates** to require an exact timestamp within the selected period. **Save** keeps an individual bookmark in this browser.
 
 **External links** offers optional searches on LinkedIn and Google. **Public feeds** runs independently. **JobsDB HK** supports manual comparison. Searches run on demand with zero paid API and inference charges.

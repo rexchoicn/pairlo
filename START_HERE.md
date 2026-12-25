@@ -1,6 +1,6 @@
 # Pairlo: shared project context
 
-Last updated: 2026-12-24 (Asia/Hong_Kong).
+Last updated: 2026-12-26 (Asia/Hong_Kong).
 
 This is the short starting point for product/business conversations. Read [PROJECT_STATUS.md](PROJECT_STATUS.md) for current implementation, [PRODUCT_REFINEMENT.md](PRODUCT_REFINEMENT.md) for proposals, [DECISIONS.md](DECISIONS.md) for accepted decisions and [BACKLOG.md](BACKLOG.md) for the next work. The [GitHub documentation hub](https://github.com/rexchoicn/pairlo) is the shared published copy.
 
@@ -14,7 +14,7 @@ The first reviewers are based in Hong Kong. The current private POC targets desk
 
 ## What exists now
 
-- Job Collector v0.3.1 is a local tool. Recruiters start searches, review a sample of public LinkedIn postings in Pairlo and save selected jobs in the browser. Parallel’s web index supplies the sample. Dates can be unverified. Hosted Job Search still uses Apify. See [setup](README.md) and [testing](TESTING.md).
+- [Job Collector v0.3.1](https://pairlo-job-collector.vercel.app/) is available for public partner testing without sign-in. Recruiters search indexed LinkedIn listings and save jobs in the browser. Dates may be unverified. The local edition has additional feed and file tools. The design demo's Job Search still uses Apify. See [partner review](PARTNER_REVIEW.md).
 
 - Working CRM/ATS: companies, shared people/candidate identity, contacts, roles, candidate-role applications and recruiting history.
 - Conversations, follow-ups, Tasks/Today, recorded submissions, feedback, interviews, offers and placements.

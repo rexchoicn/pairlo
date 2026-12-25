@@ -634,3 +634,7 @@ The owner chose searches initiated by the recruiter in the independent collector
 The owner clarified that manual search means the recruiter starts the flow and reviews the returned listings in Pairlo. This supersedes the destination-first flow in DEC-075 and applies the interaction from DEC-065 to the independent collector. There is no schedule. Opening a posting or an external search is optional.
 
 The local implementation sends search criteria to [Parallel web search](https://parallel.ai/mcp) for a limited sample of public LinkedIn job pages at zero paid API and inference cost. Pairlo groups listings by job ID, separates unverified dates and keeps only individually saved bookmarks in the user's browser. Index freshness, ranking and coverage can differ from LinkedIn. Hosted Job Search under DEC-071 remains unchanged.
+
+## DEC-077 | 2026-12-26 | Publish the independent collector for partner testing
+
+The owner requested a public site where a partner can try the collector. This extends DEC-072 and DEC-076 to a standalone, no-login preview. Searches still require a visitor action. The preview uses the free search provider, keeps individual bookmarks in the visitor's browser and includes a limited public feed search. File imports, large description scans and direct employer checks remain in the local edition. The private workspace and the Apify design demo retain their existing access and behavior.
